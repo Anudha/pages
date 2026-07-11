@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NIKKEE Running Store</title>
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --white: #ffffff;
+      --gray: #f4f4f4;
+      --muted: #6b6b6b;
+      --sale: #ff3b30;
+      --green: #19a463;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--black);
+      background: var(--white);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid #e6e6e6;
+      backdrop-filter: blur(12px);
+    }
+
+    .nav {
+      max-width: 1180px;
+      margin: auto;
+      min-height: 72px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-size: 1.65rem;
+      font-weight: 900;
+      letter-spacing: -1px;
+      font-style: italic;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .nav-links a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .sale-banner {
+      display: none;
+      padding: 12px 20px;
+      text-align: center;
+      color: var(--white);
+      background: var(--sale);
+      font-weight: 800;
+    }
+
+    .sale-banner.active {
+      display: block;
+    }
+
+    .hero {
+      min-height: 520px;
+      padding: 72px 24px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      background:
+        radial-gradient(circle at 70% 30%, #dadada 0 9%, transparent 10%),
+        linear-gradient(135deg, #f7f7f7, #dedede);
+    }
+
+    .hero-content {
+      max-width: 850px;
+    }
+
+    .eyebrow {
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 9vw, 7.5rem);
+      line-height: 0.86;
+      letter-spacing: -6px;
+      text-transform: uppercase;
+    }
+
+    .hero p {
+      max-width: 590px;
+      margin: 26px auto;
+      color: #444;
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    .shop-button {
+      display: inline-block;
+      padding: 14px 24px;
+      border-radius: 999px;
+      background: var(--black);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 800;
+    }
+
+    .notification-button {
+      margin-left: 10px;
+      padding: 14px 24px;
+      border: 2px solid var(--black);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--black);
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .notification-button.enabled {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    main {
+      max-width: 1180px;
+      margin: auto;
+      padding: 68px 24px 90px;
+    }
+
+    .section-heading {
+      margin-bottom: 30px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      letter-spacing: -3px;
+    }
+
+    .section-heading p {
+      max-width: 430px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .product-card {
+      overflow: hidden;
+      border-radius: 22px;
+      background: var(--gray);
+    }
+
+    .shoe-art {
+      min-height: 330px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      background: linear-gradient(145deg, #ececec, #cfcfcf);
+    }
+
+    .shoe {
+      width: min(78%, 380px);
+      height: 145px;
+      position: relative;
+      border-radius: 58% 35% 30% 18% / 55% 43% 30% 28%;
+      background: var(--black);
+      transform: rotate(-8deg);
+      box-shadow: 0 28px 38px rgba(0, 0, 0, 0.22);
+    }
+
+    .shoe::before {
+      content: "";
+      width: 74%;
+      height: 26px;
+      position: absolute;
+      left: 10%;
+      bottom: -10px;
+      border-radius: 50px;
+      background: var(--white);
+      border: 5px solid var(--black);
+    }
+
+    .shoe::after {
+      content: "AIR RUN";
+      position: absolute;
+      top: 46px;
+      left: 90px;
+      color: var(--white);
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      font-style: italic;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .women .shoe {
+      background: #e8d9d6;
+    }
+
+    .women .shoe::after {
+      color: #3a2929;
+    }
+
+    .category-badge {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--white);
+      font-size: 0.75rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .product-info {
+      padding: 24px;
+      background: var(--white);
+      border: 1px solid #ededed;
+      border-top: 0;
+      border-radius: 0 0 22px 22px;
+    }
+
+    .product-topline {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .product-info h3 {
+      font-size: 1.35rem;
+      margin-bottom: 5px;
+    }
+
+    .product-info p {
+      color: var(--muted);
+    }
+
+    .price-area {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .current-price {
+      font-size: 1.4rem;
+      font-weight: 900;
+    }
+
+    .original-price {
+      display: none;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-decoration: line-through;
+    }
+
+    .sale-active .current-price {
+      color: var(--sale);
+    }
+
+    .sale-active .original-price {
+      display: block;
+    }
+
+    .product-footer {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .live-pill {
+      padding: 7px 10px;
+      border-radius: 999px;
+      color: var(--green);
+      background: #e8f7ef;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .buy-button {
+      padding: 11px 18px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--black);
+      color: var(--white);
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    footer {
+      padding: 36px 24px;
+      color: #c8c8c8;
+      background: var(--black);
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 760px) {
+      .nav-links {
+        display: none;
+      }
+
+      h1 {
+        letter-spacing: -3px;
+      }
+
+      .products {
+        grid-template-columns: 1fr;
+      }
+
+      .section-heading {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .shoe-art {
+        min-height: 270px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav" aria-label="Main navigation">
+      <div class="brand">NIKKEE</div>
+      <div class="nav-links">
+        <a href="#men">Men</a>
+        <a href="#women">Women</a>
+        <a href="#running">Running</a>
+        <a href="#sale">Sale</a>
+      </div>
+      <strong>Bag (0)</strong>
+    </nav>
+    <div id="saleBanner" class="sale-banner" aria-live="polite">
+      HOURLY FLASH SALE: 20% OFF RUNNING SHOES
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">Built for motion</div>
+      <h1>Run past ordinary.</h1>
+      <p>
+        Lightweight daily trainers for men and women. Prices rise by $10 every
+        minute, while a 20% flash sale appears during the first 10 minutes of
+        every hour.
+      </p>
+      <a class="shop-button" href="#running">Shop running</a>
+      <button id="notificationButton" class="notification-button" type="button">
+        Enable Safari alerts
+      </button>
+    </div>
+  </section>
+
+  <main id="running">
+    <div class="section-heading">
+      <h2>Running essentials</h2>
+      <p>
+        Prices are calculated entirely in your browser with built-in JavaScript.
+        Reloading the page resets the starting prices and minute counter.
+      </p>
+    </div>
+
+    <div class="products">
+      <article id="men" class="product-card" data-base-price="120">
+        <div class="shoe-art">
+          <span class="category-badge">Men's running</span>
+          <div class="shoe" aria-label="Black men's running shoe illustration"></div>
+        </div>
+        <div class="product-info">
+          <div class="product-topline">
+            <div>
+              <h3>NIKKEE Air Sprint</h3>
+              <p>Responsive road running shoe</p>
+            </div>
+            <div class="price-area">
+              <div class="current-price">$120.00</div>
+              <div class="original-price">$120.00</div>
+            </div>
+          </div>
+          <div class="product-footer">
+            <span class="live-pill">Live price</span>
+            <button class="buy-button" type="button">Add to bag</button>
+          </div>
+        </div>
+      </article>
+
+      <article id="women" class="product-card women" data-base-price="110">
+        <div class="shoe-art">
+          <span class="category-badge">Women's running</span>
+          <div class="shoe" aria-label="Rose women's running shoe illustration"></div>
+        </div>
+        <div class="product-info">
+          <div class="product-topline">
+            <div>
+              <h3>NIKKEE Cloud Pace</h3>
+              <p>Soft everyday running shoe</p>
+            </div>
+            <div class="price-area">
+              <div class="current-price">$110.00</div>
+              <div class="original-price">$110.00</div>
+            </div>
+          </div>
+          <div class="product-footer">
+            <span class="live-pill">Live price</span>
+            <button class="buy-button" type="button">Add to bag</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    Demo storefront. NIKKEE is a fictional brand and is not affiliated with Nike.
+  </footer>
+
+  <script>
+    const pageLoadedAt = Date.now();
+    const PRICE_INCREASE = 10;
+    const SALE_DISCOUNT = 0.20;
+    const SALE_DURATION_MINUTES = 10;
+
+    const products = [...document.querySelectorAll(".product-card")];
+    const saleBanner = document.getElementById("saleBanner");
+    const notificationButton = document.getElementById("notificationButton");
+
+    let lastCompletedMinute = 0;
+    let previousSaleState = new Date().getMinutes() < SALE_DURATION_MINUTES;
+
+    function money(value) {
+      return new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD"
+      }).format(value);
+    }
+
+    function sendNotification(title, body) {
+      if ("Notification" in window && Notification.permission === "granted") {
+        new Notification(title, {
+          body,
+          tag: title,
+          renotify: true
+        });
+      }
+    }
+
+    async function enableNotifications() {
+      if (!("Notification" in window)) {
+        notificationButton.textContent = "Notifications unsupported";
+        notificationButton.disabled = true;
+        return;
+      }
+
+      const permission = await Notification.requestPermission();
+
+      if (permission === "granted") {
+        notificationButton.textContent = "Safari alerts enabled";
+        notificationButton.classList.add("enabled");
+        sendNotification(
+          "NIKKEE alerts enabled",
+          "You will be notified about price increases and hourly sales."
+        );
+      } else {
+        notificationButton.textContent = "Notifications not allowed";
+      }
+    }
+
+    function updateStore() {
+      const now = new Date();
+      const elapsedMs = Date.now() - pageLoadedAt;
+      const completedMinutes = Math.floor(elapsedMs / 60000);
+      const saleIsActive = now.getMinutes() < SALE_DURATION_MINUTES;
+
+      saleBanner.classList.toggle("active", saleIsActive);
+      document.body.classList.toggle("sale-active", saleIsActive);
+
+      products.forEach((product) => {
+        const basePrice = Number(product.dataset.basePrice);
+        const livePrice = basePrice + completedMinutes * PRICE_INCREASE;
+        const displayedPrice = saleIsActive
+          ? livePrice * (1 - SALE_DISCOUNT)
+          : livePrice;
+
+        product.querySelector(".current-price").textContent = money(displayedPrice);
+        product.querySelector(".original-price").textContent = money(livePrice);
+      });
+
+      if (completedMinutes > lastCompletedMinute) {
+        const increases = completedMinutes - lastCompletedMinute;
+        sendNotification(
+          "Running shoe prices increased",
+          `Men's and women's running shoes increased by ${money(
+            PRICE_INCREASE * increases
+          )}.`
+        );
+        lastCompletedMinute = completedMinutes;
+      }
+
+      if (saleIsActive !== previousSaleState) {
+        if (saleIsActive) {
+          sendNotification(
+            "Hourly flash sale started",
+            "Running shoes are now 20% off for 10 minutes."
+          );
+        } else {
+          sendNotification(
+            "Hourly flash sale ended",
+            "Running shoe prices have returned to their current regular prices."
+          );
+        }
+        previousSaleState = saleIsActive;
+      }
+    }
+
+    notificationButton.addEventListener("click", enableNotifications);
+
+    if ("Notification" in window && Notification.permission === "granted") {
+      notificationButton.textContent = "Safari alerts enabled";
+      notificationButton.classList.add("enabled");
+    }
+
+    document.querySelectorAll(".buy-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        button.textContent = "Added";
+        setTimeout(() => {
+          button.textContent = "Add to bag";
+        }, 1200);
+      });
+    });
+
+    updateStore();
+    setInterval(updateStore, 1000);
+  </script>
+</body>
+</html>
