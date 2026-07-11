@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scenario Test Pages</title>
+<style>
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f5f5f5;
+  margin:0;
+  padding:40px;
+}
+.container{
+  max-width:900px;
+  margin:auto;
+}
+h1{
+  font-size:2.5rem;
+}
+p{
+  color:#555;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:20px;
+  margin-top:30px;
+}
+.card{
+  background:white;
+  border-radius:14px;
+  padding:22px;
+  box-shadow:0 2px 10px rgba(0,0,0,.08);
+}
+.card h2{
+  margin-top:0;
+}
+a.button{
+  display:inline-block;
+  margin-top:12px;
+  padding:10px 18px;
+  background:#111;
+  color:white;
+  text-decoration:none;
+  border-radius:999px;
+  font-weight:bold;
+}
+footer{
+  margin-top:40px;
+  color:#777;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Scenario Test Pages</h1>
+<p>Select a scenario to open. Additional scenarios can be added by creating another HTML file and adding a card below.</p>
+
+<div class="grid">
+
+<div class="card">
+<h2>NIKKEE Running Store</h2>
+<p>Dynamic pricing and hourly flash sale notifications.</p>
+<a class="button" href="nikkee_running_store.html">Open Scenario</a>
+</div>
+
+<div class="card">
+<h2>Santa Clara Public Library</h2>
+<p>Library notification scenario.</p>
+<a class="button" href="Santa_Clara_public_library.html">Open Scenario</a>
+</div>
+
+<div class="card">
+<h2>Flight Updates</h2>
+<p>Flight status and travel notification scenario.</p>
+<a class="button" href="Flight_Updates.html">Open Scenario</a>
+</div>
+
+</div>
+
+<footer>
+Drop additional HTML files into this directory and add another card to this page.
+</footer>
+</div>
+</body>
+</html>
